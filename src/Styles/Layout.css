@@ -14,6 +14,24 @@
 .content.with-sidebar {
   margin-left: 250px; 
 }
+/* 🔹 Clock / DateTime (Right Side) */
+.topbar-right {
+  margin-left: auto;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.2);
+  min-width: 150px;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 0 5px rgba(255,255,255,0.6),
+               0 0 10px rgba(255,255,255,0.4);
+}
 
 
 /* Hamburger button */

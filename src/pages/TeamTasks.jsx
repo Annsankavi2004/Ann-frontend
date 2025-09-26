@@ -47,31 +47,7 @@ const TeamTasks = () => {
       <h2 className="tm-title">Team Management</h2>
       <p className="tm-subtitle">Track tasks and manage team members</p>
 
-      {/* KPI Cards */}
-      <div className="tm-top-cards">
-        <div className="tm-overview-card">
-          <h3>Total Tasks</h3>
-          <p className="tm-overview-amount">{tasks.length}</p>
-          <span>All tasks in system</span>
-        </div>
-        <div className="tm-overview-card">
-          <h3>Pending</h3>
-          <p className="tm-overview-amount">{KPI.pending}</p>
-        </div>
-        <div className="tm-overview-card">
-          <h3>In Progress</h3>
-          <p className="tm-overview-amount">{KPI.inprog}</p>
-        </div>
-        <div className="tm-overview-card">
-          <h3>Completed</h3>
-          <p className="tm-overview-amount">{KPI.completed}</p>
-        </div>
-        <div className="tm-overview-card">
-          <h3>On Hold</h3>
-          <p className="tm-overview-amount">{KPI.hold}</p>
-        </div>
-      </div>
-
+      
       {/* Users Table */}
       <div className="tm-users-table-card">
         <h3>Team Members</h3>

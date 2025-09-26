@@ -3,67 +3,108 @@ import React, { useEffect, useState } from "react";
 import { Nav } from "react-bootstrap";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
-FaHome, 
-  FaUsers, 
-  FaTasks, 
-  FaClipboardList, 
+  FaHome,
+  FaUsers,
+  FaTasks,
+  FaClipboardList,
   FaSignOutAlt,
-  FaBell 
+  FaBell,
 } from "react-icons/fa";
-
-// ✅ Import context
 import { useUser } from "../context/UserContext";
 
 const Sidebar = ({ onClose, isMobile }) => {
-  const { user, setUser } = useUser(); // <-- subscribe directly to context
+  const { user, setUser } = useUser();
   const navigate = useNavigate();
   const location = useLocation();
 
+  // ✅ State for notification count
+  const [notificationCount, setNotificationCount] = useState(0);
+
+  // ✅ Fetch notifications from backend
+  useEffect(() => {
+    const fetchNotifications = async () => {
+      if (!user?.UserId) return;
+
+      try {
+        const res = await fetch(`http://localhost:5000/notifications/${user.UserId}`);
+        const data = await res.json();
+
+        if (res.ok) {
+          setNotificationCount(data.unreadCount);
+        } else {
+          console.error("Error fetching notifications:", data.message);
+        }
+      } catch (err) {
+        console.error("Fetch failed:", err);
+      }
+    };
+
+    fetchNotifications();
+
+    // 🔁 Optional: refresh every 30s
+    const interval = setInterval(fetchNotifications, 30000);
+    return () => clearInterval(interval);
+  }, [user]);
+
+  // Wrapper with badge
+  const NotificationIcon = (
+    <div style={{ position: "relative", display: "inline-block" }}>
+      <FaBell />
+      {notificationCount > 0 && (
+        <span
+          style={{
+            position: "absolute",
+            top: "-6px",
+            right: "-8px",
+            background: "red",
+            color: "white",
+            borderRadius: "50%",
+            padding: "2px 6px",
+            fontSize: "0.7rem",
+            fontWeight: "bold",
+          }}
+        >
+          {notificationCount}
+        </span>
+      )}
+    </div>
+  );
 
   // ✅ Admin menu
-const adminMenu = [
-  { id: "dashboard", label: "Dashboard", icon: <FaHome />, path: "/dashboard" },             // Home/Dashboard
-  { id: "team-tasks", label: "Team Members", icon: <FaUsers />, path: "/team-tasks" },         // Team-related
-  { id: "tasks", label: "Tasks", icon: <FaTasks />, path: "/tasks" },
-  { id: "notification", label: "Notifications", icon: <FaBell />, path: "/notifications" },                        // Task management
-];
-
+  const adminMenu = [
+    { id: "dashboard", label: "Dashboard", icon: <FaHome />, path: "/dashboard" },
+    { id: "team-tasks", label: "Team Members", icon: <FaUsers />, path: "/team-tasks" },
+    { id: "tasks", label: "Tasks", icon: <FaTasks />, path: "/tasks" },
+    { id: "notification", label: "Notifications", icon: NotificationIcon, path: "/notifications" },
+  ];
 
   // ✅ Member menu
-const memberMenu = [
-  { id: "member-dashboard", label: "Dashboard", icon: <FaHome />, path: "/member-dashboard" }, // Dashboard
-  { id: "my-tasks", label: "My Tasks", icon: <FaClipboardList />, path: "/my-tasks" },         // Personal tasks
-  { id: "notification", label: "Notifications", icon: <FaBell />, path: "/notifications" },
-];
-
+  const memberMenu = [
+    { id: "member-dashboard", label: "Dashboard", icon: <FaHome />, path: "/member-dashboard" },
+    { id: "my-tasks", label: "My Tasks", icon: <FaClipboardList />, path: "/my-tasks" },
+    { id: "notification", label: "Notifications", icon: NotificationIcon, path: "/notifications" },
+  ];
 
   // ✅ Logout handler
   const handleLogout = () => {
     localStorage.removeItem("user");
-    setUser(null); // clear context
-    navigate("/"); // go back to login page
+    setUser(null);
+    navigate("/");
   };
 
-  // ✅ Common menu (logout uses handler instead of static path)
-  const commonMenu = [
-    { id: "logout", label: "Logout", icon: <FaSignOutAlt />, action: handleLogout },
-  ];
+  // ✅ Common menu
+  const commonMenu = [{ id: "logout", label: "Logout", icon: <FaSignOutAlt />, action: handleLogout }];
 
-  // ✅ Normalize role ("Admin"/"Member" → "admin"/"member")
+  // ✅ Normalize role
   const role = user?.Role?.toLowerCase();
-  const menuItems =
-    role === "admin" ? [...adminMenu, ...commonMenu] : [...memberMenu, ...commonMenu];
+  const menuItems = role === "admin" ? [...adminMenu, ...commonMenu] : [...memberMenu, ...commonMenu];
 
-  // ✅ User initial
   const initial = user?.FullName
     ? user.FullName.charAt(0).toUpperCase()
-    : (user?.UserName?.charAt(0).toUpperCase() || "U");
+    : user?.UserName?.charAt(0).toUpperCase() || "U";
 
   return (
-    <div
-      className="sidebar d-flex flex-column"
-      style={{ width: "250px", height: "100vh", position: "fixed" }}
-    >
+    <div className="sidebar d-flex flex-column" style={{ width: "250px", height: "100vh", position: "fixed" }}>
       {/* User Info */}
       <div className="p-4 border-bottom text-center">
         <div
@@ -83,7 +124,6 @@ const memberMenu = [
           {user?.FullName || "Unknown User"}
         </h6>
         <small className="text-muted">{user?.UserName || "username@exam.com"}</small>
-
       </div>
 
       {/* Menu Items */}
@@ -105,6 +145,7 @@ const memberMenu = [
                 }
               }}
               role="button"
+              style={{ display: "flex", alignItems: "center" }}
             >
               <span className="me-2">{item.icon}</span>
               {item.label}
@@ -112,8 +153,6 @@ const memberMenu = [
           );
         })}
       </Nav>
-
-   
     </div>
   );
 };

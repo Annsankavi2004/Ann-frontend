@@ -1,4 +1,4 @@
-/* Wrapper */
+Wrapper
 .login-wrapper {
   height: 100vh;
   display: flex;
@@ -22,7 +22,7 @@
 /* Left side - form section */
 .login-left {
   flex: 1;
-  padding: 50px 40px;
+  padding: 50px 20px; /* smaller side padding for longer inputs */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -63,17 +63,20 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: 100%;
 }
 
 .login-form input {
-  padding: 12px;
+  width: 100% !important; /* ✅ full width inputs */
+  padding: 14px;
   border-radius: 8px;
   border: 1px solid #ccc;
   outline: none;
   background: #fff;
-  color: #000; /* Black text */
-  font-size: 14px;
+  color: #000;
+  font-size: 15px;
   transition: 0.3s;
+  box-sizing: border-box;
 }
 
 .login-form input:focus {
@@ -82,18 +85,46 @@
 }
 
 .login-form input::placeholder {
-  color: #000; /* Black placeholder */
+  color: #000;
 }
 
+/* Password wrapper */
+.password-wrapper {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100% !important; /* ✅ ensure full width */
+  padding-right: 40px; /* space for eye icon */
+  box-sizing: border-box;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #6a0dad;
+}
+
+/* Button */
 .login-form button {
-  padding: 12px;
+  padding: 14px;
   border: none;
   border-radius: 8px;
   background: linear-gradient(90deg, #6a0dad, #9d4edd);
-  color: #fff; /* White text */
+  color: #fff;
   font-weight: 600;
   cursor: pointer;
   transition: 0.3s;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .login-form button:hover {
@@ -104,11 +135,11 @@
 .switch-auth {
   margin-top: 15px;
   font-size: 14px;
-  color: #fff; /* text white */
+  color: #fff;
 }
 
 .switch-auth a {
-  color: #fff !important; /* force links to white */
+  color: #fff !important;
   text-decoration: none;
   font-weight: 600;
 }
@@ -147,15 +178,15 @@
     flex-direction: column;
     height: auto;
     width: 95%;
-    background: #fff; /* Remove diagonal split on small screens */
+    background: #fff;
   }
 
   .login-right {
-    display: none; /* Hide purple side */
+    display: none;
   }
 
   .login-left {
-    padding: 40px 25px;
+    padding: 40px 20px;
     color: #fff;
   }
 

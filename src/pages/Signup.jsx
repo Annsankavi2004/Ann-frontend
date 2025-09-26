@@ -66,7 +66,7 @@ export default function RegisterPage() {
             <img src={logo1} alt="Logo 1" className="auth-logo" />
             <img src={logo2} alt="Logo 2" className="auth-logo" />
           </div>
-          <h1>Task Manager</h1>
+          <h1>Task Management</h1>
           <h2>Register</h2>
 
           <form onSubmit={handleSubmit} className="login-form">

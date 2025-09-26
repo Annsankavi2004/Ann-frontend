@@ -6,7 +6,6 @@ import { FaSignInAlt, FaEye, FaEyeSlash } from "react-icons/fa";
 import logo1 from "../assets/logo1.png";
 import logo2 from "../assets/logo2.png";
 import { useUser } from "../context/UserContext"; // ✅ context
-
 //import "../styles/Login.css"; // old design CSS
 
 export default function LoginPage() {
@@ -59,7 +58,7 @@ export default function LoginPage() {
             <img src={logo1} alt="Logo 1" className="auth-logo" />
             <img src={logo2} alt="Logo 2" className="auth-logo" />
           </div>
-          <h1>Task Manager</h1>
+          <h1>Task Management</h1>
           <h2>Login</h2>
 
           <form onSubmit={handleSubmit} className="login-form">

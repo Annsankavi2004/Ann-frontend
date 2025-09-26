@@ -17,7 +17,9 @@
   margin-bottom: 20px;
 }
 
+/* ==================== */
 /* Top Cards */
+/* ==================== */
 .manage-top-cards {
   display: flex;
   gap: 20px;
@@ -27,7 +29,7 @@
 
 .overview-card,
 .add-card {
-  flex: 1 1 280px;
+  flex: 1 1 120px;
   padding: 20px;
   border-radius: 12px;
   background: var(--surface);
@@ -38,6 +40,21 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.overview-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Highlight selected filter card */
+.overview-card.active {
+  border: 2px solid var(--blue);
+  background: rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+  transform: scale(1.02);
 }
 
 .overview-amount {
@@ -56,11 +73,18 @@
   font-weight: 700;
   cursor: pointer;
   box-shadow: var(--shadow-xs);
-  transition: opacity .2s ease;
+  transition: all 0.2s ease;
 }
-.add-btn:hover { opacity: .95; }
+.add-btn:hover { opacity: 0.95; }
+.add-btn:active { transform: scale(0.97); }
+.add-btn:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
 
-/* Chart */
+/* ==================== */
+/* Chart Card */
+/* ==================== */
 .chart-card {
   background: var(--surface);
   color: var(--ink);
@@ -71,7 +95,9 @@
   box-shadow: var(--shadow-xs);
 }
 
+/* ==================== */
 /* Tasks */
+/* ==================== */
 .tasks-card {
   background: var(--surface);
   color: var(--ink);
@@ -107,6 +133,7 @@
   color: var(--ink);
 }
 
+/* Status Tags */
 .status-tag {
   display: inline-block;
   margin-top: 6px;
@@ -115,10 +142,9 @@
   font-weight: 600;
   border-radius: 6px;
 }
-
 .status-pending { background: #fbbf24; color: #fff; }
 .status-inprogress { background: #3b82f6; color: #fff; }
-.status-onhold { background: #a855f7; color: #fff; }
+.status-onhold { background: gold; color: #000; }
 .status-completed { background: #16a34a; color: #fff; }
 .status-incomplete { background: #dc2626; color: #fff; }
 
@@ -132,21 +158,29 @@
 .task-icon-edit {
   color: #007bff;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
+.task-icon-edit:hover { color: #0056b3; }
 
 .task-icon-delete {
   color: #dc2626;
   cursor: pointer;
+  transition: color 0.2s ease;
 }
+.task-icon-delete:hover { color: #a30000; }
 
+/* ==================== */
 /* Responsive */
+/* ==================== */
 @media (max-width: 768px) {
   .title { font-size: 24px; }
   .overview-card, .add-card { padding: 16px; }
   .overview-amount { font-size: 24px; }
 }
 
+/* ==================== */
 /* Modal */
+/* ==================== */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -207,7 +241,10 @@
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
+  transition: all 0.2s ease;
 }
+.save-btn:hover { opacity: 0.95; }
+.save-btn:active { transform: scale(0.97); }
 
 .cancel-btn {
   background: #ccc;
@@ -216,12 +253,14 @@
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
+  transition: all 0.2s ease;
 }
+.cancel-btn:hover { background: #bbb; }
+.cancel-btn:active { transform: scale(0.97); }
 
-/* ========================= */
-/* ✅ New Table View for Tasks */
-/* ========================= */
-
+/* ==================== */
+/* Task Table View */
+/* ==================== */
 .tasks-table {
   width: 100%;
   border-collapse: collapse;
@@ -240,15 +279,23 @@
 }
 
 .tasks-table th {
-  background: #f5f5f5;
+  background: var(--muted-bg, #f5f5f5);
   font-weight: 600;
   color: var(--ink);
 }
 
 .tasks-table tr:hover {
-  background: #fafafa;
+  background: var(--hover-bg, #fafafa);
 }
+
+/* Zebra striping for readability */
+.tasks-table tr:nth-child(even) {
+  background: var(--bg-alt, #f9f9f9);
+}
+
+/* ==================== */
 /* Search Bar */
+/* ==================== */
 .search-container {
   margin: 20px 0;
   display: flex;
@@ -260,41 +307,3 @@
   max-width: 300px;
   padding: 10px 14px;
   border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 14px;
-  box-shadow: var(--shadow-xs);
-  transition: all 0.2s ease;
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: var(--blue);
-  box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
-}
-
-.status-onhold {
-  background-color: gold;
-  color: black;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-weight: bold;
-}   
-
-.download-btn {
-  background-color: #16a085;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-bottom: 10px;
-}
-
-.download-btn:hover {
-  background-color: #138d75;
-}
-
-
-

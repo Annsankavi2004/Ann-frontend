@@ -26,13 +26,29 @@ const AdminDashboard = () => {
           setTeamTasks(team);
         }
       } catch (err) {
-        console.error(" Error fetching tasks:", err);
+        console.error("Error fetching tasks:", err);
       }
     };
 
     fetchTasks();
     return () => { isMounted = false; };
   }, [user?.UserId]);
+
+  const allTasks = myTasks.concat(teamTasks);
+
+  const statusList = [
+    "Completed",
+    "Pending",
+    "In Progress",
+    "On Hold",
+    "Incomplete",
+    "Start",
+    "Testing",
+  ];
+
+  // Count tasks by status
+  const getStatusCount = (status) =>
+    allTasks.filter((t) => t.Status?.toLowerCase() === status.toLowerCase()).length;
 
   // Helper to render table rows
   const renderRows = (data) =>
@@ -55,26 +71,21 @@ const AdminDashboard = () => {
       <div className="cards">
         <div className="card balance">
           <h3>Total Tasks</h3>
-          <p>{myTasks.length + teamTasks.length}</p>
+          <p>{allTasks.length}</p>
         </div>
-        <div className="card income">
-          <h3>Completed Tasks</h3>
-          <p>
-            {myTasks.concat(teamTasks).filter((t) => t.Status?.toLowerCase() === "completed").length}
-          </p>
-        </div>
-        <div className="card expenses">
-          <h3>Pending Tasks</h3>
-          <p>
-            {myTasks.concat(teamTasks).filter((t) => t.Status?.toLowerCase() === "pending").length}
-          </p>
-        </div>
+
+        {statusList.map((status) => (
+          <div key={status} className="card">
+            <h3>{status} Tasks</h3>
+            <p>{getStatusCount(status)}</p>
+          </div>
+        ))}
       </div>
 
       {/* Tables */}
       <div className="row-tables">
         <div className="table-card">
-          <h3>My Recent Tasks</h3>
+          <h3>My Recent Tasks(admin)</h3>
           {myTasks.length === 0 ? (
             <p>No tasks found.</p>
           ) : (
@@ -84,7 +95,6 @@ const AdminDashboard = () => {
                   <th>Task Name</th>
                   <th>Status</th>
                   <th>Assigned To</th>
-               
                 </tr>
               </thead>
               <tbody>{renderRows(myTasks.slice(-5).reverse())}</tbody>
@@ -103,7 +113,6 @@ const AdminDashboard = () => {
                   <th>Task Name</th>
                   <th>Status</th>
                   <th>Assigned To</th>
-                  
                 </tr>
               </thead>
               <tbody>{renderRows(teamTasks.slice(-5).reverse())}</tbody>

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { FaEdit, FaTrash } from "react-icons/fa";
-import { Button, Table, Form } from "react-bootstrap";
+import { Table, Form } from "react-bootstrap";
 import axios from "axios";
-import TaskModal from "../Components/TaskModal.jsx"; 
+import TaskModal from "../Components/MemberTaskModal.jsx"; 
 import "../styles/MyTasks.css";
 import { useUser } from "../context/UserContext";
 
@@ -16,7 +16,7 @@ const MemberTask = () => {
   const [editTask, setEditTask] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Fetch tasks function
+  // Fetch tasks
   const fetchTasks = async () => {
     if (!userId) return;
     try {
@@ -28,15 +28,11 @@ const MemberTask = () => {
     }
   };
 
-  useEffect(() => {
-    fetchTasks();
-  }, [userId]);
+  useEffect(() => { fetchTasks(); }, [userId]);
 
-  // Filter tasks when searchTerm changes
   useEffect(() => {
-    if (!searchTerm) {
-      setFilteredTasks(tasks);
-    } else {
+    if (!searchTerm) setFilteredTasks(tasks);
+    else {
       const filtered = tasks.filter(
         t =>
           t.TaskName.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -46,7 +42,7 @@ const MemberTask = () => {
     }
   }, [searchTerm, tasks]);
 
-  // Edit task
+  // Edit existing task
   const handleEdit = (task) => {
     setEditTask(task);
     setShowModal(true);
@@ -64,8 +60,8 @@ const MemberTask = () => {
     }
   };
 
-  // Add or update task
-  const handleAddTask = async (taskData) => {
+  // Callback to refresh tasks after editing
+  const handleTaskUpdated = () => {
     setShowModal(false);
     setEditTask(null);
     fetchTasks();
@@ -76,18 +72,6 @@ const MemberTask = () => {
       <h3 className="title">My Tasks</h3>
       <p className="subtitle">Track and manage your project tasks</p>
 
-      <div className="tasks-top-cards">
-        <div className="tasks-overview-card">
-          <h3>My Overview</h3>
-          <p className="tasks-overview-amount">{tasks.length}</p>
-          <span>Total Assigned Tasks</span>
-        </div>
-        <div className="add-task-card">
-          <Button onClick={() => setShowModal(true)}>+ Add Task</Button>
-        </div>
-      </div>
-
-      {/* Search Bar */}
       <div className="tasks-search-bar my-3">
         <Form.Control
           type="text"
@@ -97,7 +81,6 @@ const MemberTask = () => {
         />
       </div>
 
-      {/* Task Table */}
       <div className="tasks-list-card mt-3">
         <h3>My Tasks</h3>
         <Table striped bordered hover responsive>
@@ -106,30 +89,22 @@ const MemberTask = () => {
               <th>#</th>
               <th>Task Name</th>
               <th>Description</th>
-             
               <th>Status</th>
               <th>Priority</th>
-             
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
             {filteredTasks.length === 0 ? (
-              <tr>
-                <td colSpan="8" className="text-center">
-                  No tasks found.
-                </td>
-              </tr>
+              <tr><td colSpan="6" className="text-center">No tasks found.</td></tr>
             ) : (
               filteredTasks.map((t, index) => (
                 <tr key={t.TaskId}>
                   <td>{index + 1}</td>
                   <td>{t.TaskName}</td>
                   <td>{t.Description || "-"}</td>
-                 
                   <td>{t.Status}</td>
                   <td>{t.Priority || "-"}</td>
-                 
                   <td className="tasks-actions">
                     <FaEdit className="task-icon-edit" onClick={() => handleEdit(t)} />
                     <FaTrash className="task-icon-delete" onClick={() => handleDelete(t.TaskId)} />
@@ -141,13 +116,15 @@ const MemberTask = () => {
         </Table>
       </div>
 
-      <TaskModal
-        show={showModal}
-        handleClose={() => { setShowModal(false); setEditTask(null); }}
-        addTask={handleAddTask}
-        editTask={editTask}
-        userId={userId}
-      />
+      {editTask && (
+        <TaskModal
+          show={showModal}
+          handleClose={() => { setShowModal(false); setEditTask(null); }}
+          addTask={handleTaskUpdated}
+          editTask={editTask}
+          userId={userId}
+        />
+      )}
     </div>
   );
 };
